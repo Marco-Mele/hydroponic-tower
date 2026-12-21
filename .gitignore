@@ -1,0 +1,17 @@
+# Fusion / Inventor temporary files
+*.bak
+OldVersions/
+*.lck
+
+# Fusion drawing exports (regenerate from the Fusion design)
+drawings/
+
+# Python
+__pycache__/
+
+# Editor / tooling
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

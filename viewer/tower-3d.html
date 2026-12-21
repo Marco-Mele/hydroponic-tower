@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box} body{margin:0} [hidden]{display:none!important}</style>
+<title>Hydroponic Tower 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-height 3D stage + control panel on the right (below it on phones) */
+:root {
+  --bg: #eef1ef;
+  --panel: #fbfcfb;
+  --fg: #17201b;
+  --muted: #5b6a62;
+  --line: #d3dcd7;
+  --accent: #1d7a4c;
+  --accent-soft: #d6ede0;
+  --warn: #9a5c0c;
+  --warn-soft: #f6e7cf;
+  --stage: #e1e7e3;
+  --chip: #e7ede9;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1412; --panel: #151c18; --fg: #e3ebe6; --muted: #8fa197; --line: #28322d;
+    --accent: #56cf8e; --accent-soft: #1b3326; --warn: #e3a64b; --warn-soft: #3a2c16;
+    --stage: #111815; --chip: #1e2722; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1412; --panel: #151c18; --fg: #e3ebe6; --muted: #8fa197; --line: #28322d;
+  --accent: #56cf8e; --accent-soft: #1b3326; --warn: #e3a64b; --warn-soft: #3a2c16;
+  --stage: #111815; --chip: #1e2722; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-display); font-size: 14px; line-height: 1.45; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100%; }
+.stage { position: relative; min-width: 0; min-height: 0; background: var(--stage); overflow: hidden; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; pointer-events: none; }
+.chip { font-family: var(--f-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--fg); border: 1px solid var(--line); }
+.chip.state { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 500; }
+.chip.state.moving { background: var(--warn-soft); color: var(--warn); }
+.chip.state.idle { background: var(--chip); color: var(--muted); }
+.pip { position: absolute; left: 16px; bottom: 16px; width: min(40%, 300px); aspect-ratio: 66 / 41; border: 1px solid var(--line); border-radius: 6px; pointer-events: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--stage) 70%, transparent); }
+.pip span { position: absolute; left: 6px; top: -22px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.hint { position: absolute; right: 16px; bottom: 14px; font-size: 12px; color: var(--muted); pointer-events: none; }
+
+aside { overflow: auto; border-left: 1px solid var(--line); background: var(--panel); padding: 20px 18px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+h1 { font-weight: 800; font-size: 22px; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button, select { font: inherit; font-size: 13px; color: var(--fg); background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, input:focus-visible, .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); color: var(--panel); border-color: var(--accent); font-weight: 600; min-width: 132px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.readout b { font-weight: 500; }
+.readout small { color: var(--muted); font-size: 12px; }
+.ctrl { display: grid; gap: 6px; }
+
+.map { display: grid; grid-template-columns: 74px repeat(3, 1fr); gap: 4px; font-family: var(--f-mono); font-size: 12px; }
+.map .h { color: var(--muted); text-align: center; padding: 2px 0; }
+.map .m { color: var(--muted); align-self: center; }
+.cell { border: 1px solid var(--line); background: var(--chip); border-radius: 5px; padding: 6px 0; text-align: center; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.cell.done { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.cell.now { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--line); background: var(--chip); }
+.legend i.d { background: var(--accent-soft); border-color: transparent; }
+.legend i.n { background: var(--accent); border-color: transparent; }
+
+.toggles { display: grid; gap: 6px; }
+.toggles label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.toggles input { accent-color: var(--accent); width: 16px; height: 16px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 12.5px; }
+dt { color: var(--muted); }
+dd { margin: 0; font-family: var(--f-mono); font-size: 12px; text-align: right; }
+.err { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  .app { grid-template-columns: 1fr; height: auto; }
+  .stage { height: 62svh; min-height: 360px; }
+  aside { border-left: 0; border-top: 1px solid var(--line); }
+  .hint { display: none; }
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="view" aria-label="3D model of the hydroponic tower with the camera column"></canvas>
+    <div class="hud">
+      <span class="chip state" id="chipState">Rotating</span>
+      <span class="chip" id="chipProg">Scan 0/15</span>
+      <span class="chip" id="chipTarget">In frame: —</span>
+    </div>
+    <div class="pip" id="pip"><span>Camera view</span></div>
+    <div class="hint">Drag to orbit · scroll to zoom</div>
+  </div>
+
+  <aside>
+    <header>
+      <h1>Hydroponic Tower</h1>
+      <p class="sub">5 modules · 15 pots · camera on a Z axis at 280 mm</p>
+    </header>
+
+    <section>
+      <p class="label">Automatic scan</p>
+      <div class="row">
+        <button class="primary" id="btnPlay" type="button">Pause</button>
+        <select id="speed" aria-label="Speed">
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="2" selected>2×</option>
+          <option value="4">4×</option>
+        </select>
+        <button id="btnReset" type="button">Restart</button>
+      </div>
+    </section>
+
+    <section class="ctrl">
+      <p class="label">Tower rotation</p>
+      <input type="range" id="rot" min="0" max="359" step="1" value="0" aria-label="Tower rotation in degrees">
+      <div class="row">
+        <button type="button" id="rotMinus">−30°</button>
+        <button type="button" id="rotPlus">+30°</button>
+      </div>
+      <div class="readout"><b id="rotVal">0°</b><small id="rotSteps">0 µsteps</small></div>
+    </section>
+
+    <section class="ctrl">
+      <p class="label">Camera height</p>
+      <input type="range" id="zcam" min="160" max="1050" step="1" value="448" aria-label="Camera height in millimetres">
+      <div class="readout"><b id="zVal">448 mm</b><small id="zSteps">0 µsteps</small></div>
+    </section>
+
+    <section>
+      <p class="label">Pots (click to frame)</p>
+      <div class="map" id="map"></div>
+      <div class="legend"><span><i></i>to photograph</span><span><i class="d"></i>photographed</span><span><i class="n"></i>in frame</span></div>
+    </section>
+
+    <section class="toggles">
+      <p class="label">View</p>
+      <label><input type="checkbox" id="tFov" checked> Camera field of view</label>
+      <label><input type="checkbox" id="tPip" checked> Camera view inset</label>
+    </section>
+
+    <section>
+      <p class="label">Mechanics</p>
+      <dl>
+        <dt>Ring gear / pinion</dt><dd>54 : 10 teeth = 5.4 : 1</dd>
+        <dt>Tower step</dt><dd>30° = 1,440 µsteps</dd>
+        <dt>Z axis</dt><dd>GT2 20 teeth, 40 mm/rev</dd>
+        <dt>Z resolution</dt><dd>80 µsteps/mm</dd>
+        <dt>Camera</dt><dd>66° × 41° (Pi Camera 3)</dd>
+        <dt>Camera travel</dt><dd>160 – 1050 mm</dd>
+      </dl>
+    </section>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  const stage = document.getElementById("stage");
+  const canvas = document.getElementById("view");
+  if (!window.THREE) {
+    stage.insertAdjacentHTML("beforeend", '<div class="err">The 3D engine did not load. Reload the page.</div>');
+    return;
+  }
+
+  // ---------- parameters (from cad/torre.py, mm) ----------
+  const H = 150, Z_MOD0 = 348, N_MOD = 5, R_OUT = 100, R_MID = 99, HOLE_Z = 68, T_FL = 8;   // pot on the face of the 45° sleeve
+  const CAM_DIST = 280, CAM_MIN = 160, CAM_MAX = 1050, COL_X = 450, COL_H = 1150;
+  const XF = COL_X - 10, XB = COL_X + 10, BELT_X = COL_X + 26, PULLEY_R = 6.4;
+  const Z_PULLEY = 38.5, Z_IDLER = COL_H - 25;
+  const RATIO = 5.4, USTEP_REV = 3200, USTEP_MM = 80;
+  const ROT_SPEED = 15, CAM_SPEED = 90, SHOT_T = 1.1;      // °/s, mm/s, s (at 1×)
+  const S2 = Math.SQRT1_2, DEG = Math.PI / 180;
+  const zPot = i => Z_MOD0 + H * i + 76;           // centre of the pot opening
+  const potAngle = (i, j) => 90 + 30 * i + 120 * j;
+  const mod360 = a => ((a % 360) + 360) % 360;
+
+  // CAD world (x, y, z with z up) -> three (x, z, -y)
+  const W = (x, y, z) => new THREE.Vector3(x, z, -y);
+
+  // ---------- renderer, scene ----------
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(35, 1, 10, 20000);
+  cam.position.set(1210, 1180, 1980);
+  const controls = new THREE.OrbitControls(cam, canvas);
+  controls.target.set(160, 560, 0);
+  controls.enableDamping = true;
+  controls.minDistance = 350;
+  controls.maxDistance = 6000;
+  controls.maxPolarAngle = 88 * DEG;
+  controls.update();
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3c4640, 0.65));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.95);
+  sun.position.set(1400, 2600, 1600);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -1200, right: 1200, top: 1500, bottom: -900, near: 500, far: 6000 });
+  sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.35);
+  fill.position.set(-1600, 900, -900);
+  scene.add(fill);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -10;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  function applyTheme() {
+    const cs = getComputedStyle(document.documentElement);
+    const c = cs.getPropertyValue("--stage").trim() || "#e1e7e3";
+    scene.background = new THREE.Color(c);
+  }
+  applyTheme();
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {}
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------- materials ----------
+  // hex colours are sRGB: with sRGB outputEncoding they must be converted to linear (three r128)
+  const M = (color, rough = 0.6, metal = 0, extra = {}) => {
+    const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: rough, metalness: metal }, extra));
+    m.color.convertSRGBToLinear();
+    if (m.emissive) m.emissive.convertSRGBToLinear();
+    return m;
+  };
+  const mPetg = M(0x2e5a3b, 0.5);
+  const mSeam = M(0x1b2a21, 0.6);
+  const mDark = M(0x2a2e2d, 0.55);
+  const mTank = M(0x6a7270, 0.7);
+  const mLid = M(0x3b4240, 0.6);
+  const mSteel = M(0xb8bdbf, 0.35, 0.8);
+  const mAlu = M(0xc9ced0, 0.4, 0.6);
+  const mBlack = M(0x161819, 0.5);
+  const mPot = M(0x1b1d1e, 0.65);
+  const mWood = M(0xb48c5e, 0.85);
+  const mElec = M(0xd8dbda, 0.6);
+  const mBelt = M(0x0f1011, 0.8);
+  const mMotor = M(0x1f2122, 0.45, 0.3);
+  const mMotorEnd = M(0x8e9396, 0.35, 0.7);
+  const mLedRing = M(0xffffff, 0.3, 0, { emissive: 0xffffff, emissiveIntensity: 0.35 });
+  const mStrip = M(0xe9ece9, 0.4, 0, { emissive: 0xffffff, emissiveIntensity: 0.05 });
+  const mStripOn = M(0x36d17f, 0.3, 0, { emissive: 0x36d17f, emissiveIntensity: 1.2 });
+  const mReady = M(0x1c3a27, 0.4, 0, { emissive: 0x36d17f, emissiveIntensity: 0.25 });
+  const mMark = M(0xf2f2f2, 0.5);
+
+  // clay pebbles: procedural texture
+  const pebbleTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d");
+    g.fillStyle = "#6b3f24"; g.fillRect(0, 0, 128, 128);
+    for (let k = 0; k < 70; k++) {
+      const r = 6 + Math.random() * 7, x = Math.random() * 128, y = Math.random() * 128;
+      const grd = g.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+      const base = [168 + Math.random() * 30, 98 + Math.random() * 25, 58 + Math.random() * 20].map(Math.round);
+      grd.addColorStop(0, `rgb(${base[0] + 40},${base[1] + 30},${base[2] + 20})`);
+      grd.addColorStop(1, `rgb(${base[0] - 60},${base[1] - 40},${base[2] - 25})`);
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+  })();
+  const mFill = new THREE.MeshStandardMaterial({ map: pebbleTex, roughness: 0.95 });
+
+  // ---------- geometry helpers (CAD coordinates) ----------
+  function mesh(geo, mat, parent) { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; (parent || scene).add(m); return m; }
+  function box(x0, y0, z0, x1, y1, z1, mat, parent) {
+    const m = mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(z1 - z0), Math.abs(y1 - y0)), mat, parent);
+    m.position.copy(W((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); return m;
+  }
+  function lathe(rz, mat, parent, seg = 72) {
+    return mesh(new THREE.LatheGeometry(rz.map(([r, z]) => new THREE.Vector2(r, z)), seg), mat, parent);
+  }
+  function ring(rIn, rOut, z0, z1, mat, parent, seg) { return lathe([[rIn, z0], [rOut, z0], [rOut, z1], [rIn, z1], [rIn, z0]], mat, parent, seg); }
+  function cylX(r, x0, x1, y, z, mat, parent, seg = 32) {
+    const m = mesh(new THREE.CylinderGeometry(r, r, Math.abs(x1 - x0), seg), mat, parent);
+    m.rotation.z = Math.PI / 2; m.position.copy(W((x0 + x1) / 2, y, z)); return m;
+  }
+  function cylY(r, y0, y1, x, z, mat, parent, seg = 32) {
+    const m = mesh(new THREE.CylinderGeometry(r, r, Math.abs(y1 - y0), seg), mat, parent);
+    m.rotation.x = Math.PI / 2; m.position.copy(W(x, (y0 + y1) / 2, z)); return m;
+  }
+
+  // ---------- fixed parts: plate, tank, slewing ring, tube ----------
+  box(-180, -200, -10, 520, 200, 0, mWood);
+  lathe([[0, 0], [160, 0], [160, 300], [157, 300], [157, 3], [0, 3]], mTank);
+  ring(11, 165, 300, 306, mLid);
+  ring(85, 115, 306, 318, mSteel);
+  ring(8, 10, 1100, 1130, mAlu);
+
+  // ---------- rotating tower ----------
+  const tower = new THREE.Group(); scene.add(tower);
+  lathe([[89.5, 318], [108, 318], [108, 328], [100, 328], [100, 348], [89.5, 348]], mDark, tower);
+  for (let k = 0; k < 54; k++) {                       // ring gear teeth
+    const a = (k / 54) * 360 * DEG, t = box(-2.2, -1.6, 318, 2.2, 1.6, 328, mDark, tower);
+    t.position.copy(W(110 * Math.cos(a), 110 * Math.sin(a), 323)); t.rotation.y = a;
+  }
+  for (let i = 0; i < N_MOD; i++) {
+    const z0 = Z_MOD0 + H * i;
+    ring(98, 100, z0, z0 + H, mPetg, tower, 96);
+    if (i > 0) ring(99, 100.6, z0 - 0.7, z0 + 0.7, mSeam, tower, 96);
+  }
+  ring(99, 100.6, Z_MOD0 - 0.7, Z_MOD0 + 0.7, mSeam, tower, 96);
+  lathe([[11, 1098], [100, 1098], [100, 1124], [11, 1124]], mDark, tower);
+  ring(99, 100.6, 1097.3, 1098.7, mSeam, tower, 96);
+
+  // 2" pots with clay pebbles: axis at 45°, outwards and upwards
+  const pots = [];
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < N_MOD; i++) for (let j = 0; j < 3; j++) {
+    const th = potAngle(i, j) * DEG;
+    const g = new THREE.Group();
+    mesh(new THREE.CylinderGeometry(24.5, 19, 52, 40, 1, true), mPot, g).position.y = -26;
+    mesh(new THREE.CircleGeometry(19, 32), mPot, g).position.y = -52;
+    g.children[1].rotation.x = Math.PI / 2;
+    const flangeMat = mPot.clone();
+    lathe([[22.7, 0], [31, 0], [31, 3], [22.7, 3], [22.7, 0]], flangeMat, g, 40);
+    lathe([[25, -38], [33, -38], [33, 0], [25, 0], [25, -38]], mPetg, g, 48);   // 45° sleeve (t from -30 to 8)
+    const f = mesh(new THREE.CircleGeometry(22.7, 32), mFill, g); f.rotation.x = -Math.PI / 2; f.position.y = 1.2;
+    const d = W(Math.cos(th) * S2, Math.sin(th) * S2, S2).normalize();
+    g.quaternion.setFromUnitVectors(up, d);
+    g.position.copy(W(R_MID * Math.cos(th), R_MID * Math.sin(th), Z_MOD0 + H * i + HOLE_Z).add(d.clone().multiplyScalar(T_FL)));
+    tower.add(g);
+    pots.push({ i, j, flangeMat });
+  }
+
+  // ---------- rotation drive: pinion + NEMA17 ----------
+  const pinion = new THREE.Group(); pinion.position.copy(W(128, 0, 323)); scene.add(pinion);
+  mesh(new THREE.CylinderGeometry(18, 18, 10, 32), mSteel, pinion);
+  for (let k = 0; k < 10; k++) {
+    const a = (k / 10) * 2 * Math.PI, t = box(-2, -1.8, -5, 2, 1.8, 5, mSteel, pinion);
+    t.position.set(20 * Math.cos(a), 0, -20 * Math.sin(a)); t.rotation.y = a;
+  }
+  box(107, -21, 330, 149, 21, 378, mMotor);
+  box(107, -21, 330, 149, 21, 336, mMotorEnd);
+  box(149, -21, 306, 157, 21, 378, mDark);
+
+  // ---------- electronics box ----------
+  box(255, -80, 0, 420, 80, 100, mElec);
+  {
+    const sh = new THREE.Shape([new THREE.Vector2(250, 100), new THREE.Vector2(425, 100), new THREE.Vector2(425, 128), new THREE.Vector2(250, 108)]);
+    const roof = mesh(new THREE.ExtrudeGeometry(sh, { depth: 170, bevelEnabled: false }), mElec);
+    roof.position.z = -85;
+  }
+  for (const x of [285, 315, 345, 375]) for (const y of [-80.6, 79.6]) box(x, y, 35, x + 8, y + 1, 75, mBlack);
+  box(395, -81, 80, 405, -80, 86, mReady);
+
+  // ---------- Z column ----------
+  box(428, -50, 0, 502, 50, 6, mAlu);
+  box(XF, -20, 6, XB, 20, COL_H, mAlu);
+  for (const y of [-10, 10]) { box(XF - 0.6, y - 3, 6, XF + 0.4, y + 3, COL_H, mDark); box(XB - 0.4, y - 3, 6, XB + 0.6, y + 3, COL_H, mDark); }
+  for (const y of [-20.6, 19.6]) box(COL_X - 3, y, 6, COL_X + 3, y + 1, COL_H, mDark);
+  box(XB, -9, COL_H - 50, XB + 6, 9, COL_H, mDark);
+  for (const s of [1, -1]) box(XB + 6, 6 * s, COL_H - 50, BELT_X + 12, 9 * s, COL_H, mDark);
+  box(XF + 4, -30, 80, XB - 4, -21, 95, mBlack);
+  // Z motor
+  box(XB - 5, 20, 15, XB + 37, 23, 60, mDark);
+  box(XB - 5, 23, Z_PULLEY - 21, XB + 37, 71, Z_PULLEY + 21, mMotor);
+  box(XB - 5, 65, Z_PULLEY - 21, XB + 37, 71, Z_PULLEY + 21, mMotorEnd);
+  cylY(2.5, 5, 23, BELT_X, Z_PULLEY, mSteel);
+  function pulley(z) {
+    const g = new THREE.Group(); g.position.copy(W(BELT_X, 0, z)); scene.add(g);
+    const c = mesh(new THREE.CylinderGeometry(PULLEY_R, PULLEY_R, 10, 24), mSteel, g); c.rotation.x = Math.PI / 2;
+    const k = mesh(new THREE.BoxGeometry(2, PULLEY_R * 1.6, 10.5), mBlack, g);
+    return g;
+  }
+  const pulleyLow = pulley(Z_PULLEY), pulleyHigh = pulley(Z_IDLER);
+  box(BELT_X - PULLEY_R, -3, Z_PULLEY, BELT_X - PULLEY_R + 1.4, 3, Z_IDLER, mBelt);
+  box(BELT_X + PULLEY_R - 1.4, -3, Z_PULLEY, BELT_X + PULLEY_R, 3, Z_IDLER, mBelt);
+  const SPAN = Z_IDLER - Z_PULLEY, MARK_GAP = 120;
+  const marksA = [], marksB = [];
+  for (let k = 0; k < Math.ceil(SPAN / MARK_GAP); k++) {
+    marksA.push(box(BELT_X - PULLEY_R - 0.3, -3.2, 0, BELT_X - PULLEY_R + 0.2, 3.2, 6, mMark));
+    marksB.push(box(BELT_X + PULLEY_R - 0.2, -3.2, 0, BELT_X + PULLEY_R + 0.3, 3.2, 6, mMark));
+  }
+  // LED strip (rear) + lit segment at the camera height
+  box(XB, 8, 70, XB + 1.5, 18, COL_H - 60, mStrip);
+  const stripOn = box(XB + 0.2, 8.2, -30, XB + 1.7, 17.8, 30, mStripOn);
+  // status panel
+  box(XF - 10, -45, COL_H, XB + 10, 45, COL_H + 55, mBlack);
+  const mPanelLed = M(0x113322, 0.3, 0, { emissive: 0x36d17f, emissiveIntensity: 0.15 });
+  const panelLed = mesh(new THREE.TorusGeometry(15, 3, 12, 40), mPanelLed);
+  panelLed.position.copy(W(COL_X, -46.5, COL_H + 27.5));
+
+  // ---------- camera carriage ----------
+  const carriage = new THREE.Group(); scene.add(carriage);
+  box(XF - 8, -38, -45, XF, 38, 45, mDark, carriage);
+  const wheels = [];
+  for (const sy of [32, -32]) for (const dz of [32, -32]) {
+    cylX(2.5, XF, XF + 4, sy, dz, mSteel, carriage, 12);
+    const wg = new THREE.Group(); wg.position.copy(W((XF + 4 + XF + 16) / 2, sy, dz)); carriage.add(wg);
+    const w = mesh(new THREE.CylinderGeometry(12, 12, 12, 28), mBlack, wg); w.rotation.z = Math.PI / 2;
+    const s = mesh(new THREE.BoxGeometry(12.4, 16, 3), mSteel, wg);
+    wheels.push(wg);
+  }
+  box(XF - 8, 44, -20, BELT_X - 2, 48, 20, mDark, carriage);
+  box(XB + 6, -8, -15, BELT_X - 1, 44, 15, mDark, carriage);
+  box(R_OUT + CAM_DIST + 28, -10, -10, XF - 8, 10, 10, mDark, carriage);
+  cylY(9, -24, 24, R_OUT + CAM_DIST + 30, 0, mDark, carriage);
+  box(R_OUT + CAM_DIST + 4, -24, -24, R_OUT + CAM_DIST + 28, 24, 24, mBlack, carriage);
+  cylX(8, R_OUT + CAM_DIST, R_OUT + CAM_DIST + 4, 0, 0, M(0x0b0c0d, 0.15, 0.4), carriage);
+  const ledRing = mesh(new THREE.TorusGeometry(21.5, 4.5, 12, 48), mLedRing, carriage);
+  ledRing.rotation.y = Math.PI / 2; ledRing.position.copy(W(R_OUT + CAM_DIST + 2, 0, 0));
+
+  // field of view (66° x 41°) up to the tower surface
+  const fov = new THREE.Group(); carriage.add(fov);
+  {
+    const L = CAM_DIST, hw = L * Math.tan(33 * DEG), hh = L * Math.tan(20.5 * DEG);
+    const apex = W(R_OUT + CAM_DIST, 0, 0);
+    const cs = [W(R_OUT, hw, hh), W(R_OUT, -hw, hh), W(R_OUT, -hw, -hh), W(R_OUT, hw, -hh)];
+    const pos = [];
+    for (let k = 0; k < 4; k++) { const a = cs[k], b = cs[(k + 1) % 4]; pos.push(apex.x, apex.y, apex.z, a.x, a.y, a.z, b.x, b.y, b.z); }
+    const tri = new THREE.BufferGeometry(); tri.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    fov.add(new THREE.Mesh(tri, new THREE.MeshBasicMaterial({ color: 0x3fbf7f, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })));
+    const lp = [];
+    for (let k = 0; k < 4; k++) { const a = cs[k], b = cs[(k + 1) % 4]; lp.push(apex.x, apex.y, apex.z, a.x, a.y, a.z, a.x, a.y, a.z, b.x, b.y, b.z); }
+    const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(lp, 3));
+    fov.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x3fbf7f, transparent: true, opacity: 0.55 })));
+  }
+  const pipCam = new THREE.PerspectiveCamera(41, 66 / 41, 5, 6000);
+
+  // ---------- scan sequence ----------
+  const shots = [];
+  for (let k = 0; k < 12; k++) {
+    const phi = 30 * k, here = [];
+    for (let i = 0; i < N_MOD; i++) for (let j = 0; j < 3; j++) if (mod360(potAngle(i, j) + phi) === 0) here.push({ phi, i, j });
+    if (k % 2) here.reverse();
+    shots.push(...here);
+  }
+  const key = (i, j) => i * 3 + j;
+  const potName = (i, j) => `Module ${i + 1} · pot ${"ABC"[j]}`;
+
+  const st = {
+    phi: 0, camZ: zPot(0), playing: true, mode: "auto", phase: "rotate", idx: 0, dwell: 0, speed: 2,
+    done: new Set(), goal: null, flash: 0, label: "Rotating", moving: true
+  };
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) st.playing = false; } catch (e) {}
+
+  function nearestShotIndex() {
+    let best = 0, bestD = Infinity;
+    shots.forEach((s, n) => { const d = mod360(s.phi - st.phi) * 10 + Math.abs(zPot(s.i) - st.camZ) / 10; if (!st.done.has(key(s.i, s.j)) && d < bestD) { bestD = d; best = n; } });
+    return best;
+  }
+
+  function step(dt) {
+    const sp = st.speed;
+    st.flash = Math.max(0, st.flash - dt * 2.5);
+    if (!st.playing) { st.label = st.mode === "manual" ? "Manual" : "Paused"; st.moving = false; return; }
+    if (st.mode === "goto") {
+      const g = st.goal;
+      let dphi = ((g.phi - mod360(st.phi) + 540) % 360) - 180;
+      const dz = g.z - st.camZ;
+      const rs = ROT_SPEED * 2 * sp * dt, zs = CAM_SPEED * 2 * sp * dt;
+      if (Math.abs(dphi) > 1e-3) st.phi += Math.sign(dphi) * Math.min(Math.abs(dphi), rs);
+      if (Math.abs(dz) > 1e-3) st.camZ += Math.sign(dz) * Math.min(Math.abs(dz), zs);
+      st.label = "Positioning"; st.moving = true;
+      if (Math.abs(dphi) <= 1e-3 && Math.abs(dz) <= 1e-3) { st.phi = g.phi; st.camZ = g.z; st.mode = "manual"; st.playing = false; st.flash = 1; syncButtons(); }
+      return;
+    }
+    const s = shots[st.idx];
+    if (st.phase === "rotate") {
+      let diff = mod360(s.phi - st.phi); if (diff > 359.999) diff = 0;
+      if (diff < 1e-4) { st.phi = st.phi + diff; st.phase = "move"; }
+      else st.phi += Math.min(diff, ROT_SPEED * sp * dt);
+      st.label = "Rotating tower"; st.moving = true;
+    } else if (st.phase === "move") {
+      const d = zPot(s.i) - st.camZ;
+      if (Math.abs(d) < 0.05) { st.camZ = zPot(s.i); st.phase = "shoot"; st.dwell = 0; st.flash = 1; }
+      else st.camZ += Math.sign(d) * Math.min(Math.abs(d), CAM_SPEED * sp * dt);
+      st.label = d > 0 ? "Camera moving up" : "Camera moving down"; st.moving = true;
+    } else {
+      st.dwell += dt * sp;
+      st.label = "Taking photo"; st.moving = false;
+      if (st.dwell >= SHOT_T) {
+        st.done.add(key(s.i, s.j));
+        st.idx++;
+        if (st.idx >= shots.length) { st.idx = 0; st.done.clear(); }
+        st.phase = "rotate";
+      }
+    }
+  }
+
+  // ---------- UI ----------
+  const $ = id => document.getElementById(id);
+  const map = $("map");
+  map.insertAdjacentHTML("beforeend", '<span></span><span class="h">A</span><span class="h">B</span><span class="h">C</span>');
+  const cells = {};
+  for (let i = N_MOD - 1; i >= 0; i--) {
+    map.insertAdjacentHTML("beforeend", `<span class="m">Module ${i + 1}</span>`);
+    for (let j = 0; j < 3; j++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "cell"; b.id = `cell-${i}-${j}`;
+      b.textContent = `${mod360(-potAngle(i, j))}°`;
+      b.title = `${potName(i, j)}: tower at ${mod360(-potAngle(i, j))}°, camera at ${zPot(i)} mm`;
+      b.addEventListener("click", () => {
+        st.mode = "goto"; st.goal = { phi: mod360(-potAngle(i, j)), z: zPot(i) }; st.playing = true; syncButtons();
+      });
+      map.appendChild(b); cells[key(i, j)] = b;
+    }
+  }
+  function syncButtons() { $("btnPlay").textContent = st.playing && st.mode === "auto" ? "Pause" : "Start scan"; }
+  $("btnPlay").addEventListener("click", () => {
+    if (st.mode !== "auto") { st.mode = "auto"; st.idx = nearestShotIndex(); st.phase = "rotate"; st.playing = true; }
+    else st.playing = !st.playing;
+    syncButtons();
+  });
+  $("btnReset").addEventListener("click", () => { st.mode = "auto"; st.idx = 0; st.phase = "rotate"; st.done.clear(); st.playing = true; syncButtons(); });
+  $("speed").addEventListener("change", e => { st.speed = parseFloat(e.target.value) || 1; });
+  function toManual() { st.mode = "manual"; st.playing = false; syncButtons(); }
+  $("rot").addEventListener("input", e => { toManual(); st.phi = parseFloat(e.target.value); });
+  $("zcam").addEventListener("input", e => { toManual(); st.camZ = parseFloat(e.target.value); });
+  $("rotMinus").addEventListener("click", () => { toManual(); st.phi = Math.round((mod360(st.phi) - 30) / 30) * 30; });
+  $("rotPlus").addEventListener("click", () => { toManual(); st.phi = Math.round((mod360(st.phi) + 30) / 30) * 30; });
+  $("tFov").addEventListener("change", e => { fov.visible = e.target.checked; });
+  $("tPip").addEventListener("change", e => { $("pip").hidden = !e.target.checked; });
+  syncButtons();
+
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  let lastUi = "";
+  function facing() {
+    const p = mod360(st.phi);
+    for (const s of pots) {
+      const a = mod360(potAngle(s.i, s.j) + p); const da = Math.min(a, 360 - a);
+      if (da < 4 && Math.abs(st.camZ - zPot(s.i)) < 30) return s;
+    }
+    return null;
+  }
+  function updateUi(face) {
+    const p = mod360(st.phi);
+    const progress = st.done.size;
+    const sig = [Math.round(p), Math.round(st.camZ), st.label, face ? key(face.i, face.j) : -1, progress, st.mode].join("|");
+    if (sig === lastUi) return; lastUi = sig;
+    $("rotVal").textContent = `${Math.round(p)}°` + (Math.abs(p - Math.round(p / 30) * 30) < 0.5 ? ` · position ${Math.round(p / 30) % 12 + 1}/12` : "");
+    $("rotSteps").textContent = `${fmt(p / 360 * RATIO * USTEP_REV)} µsteps`;
+    $("zVal").textContent = `${Math.round(st.camZ)} mm`;
+    $("zSteps").textContent = `${fmt((st.camZ - CAM_MIN) * USTEP_MM)} µsteps`;
+    if (document.activeElement !== $("rot")) $("rot").value = Math.round(p) % 360;
+    if (document.activeElement !== $("zcam")) $("zcam").value = Math.round(st.camZ);
+    const chip = $("chipState");
+    chip.textContent = st.label;
+    chip.className = "chip state" + (st.moving ? " moving" : "") + (!st.playing && st.mode !== "goto" ? " idle" : "");
+    $("chipProg").textContent = `Scan ${progress}/15`;
+    $("chipTarget").textContent = face ? `In frame: ${potName(face.i, face.j)}` : "In frame: —";
+    for (const s of pots) {
+      const c = cells[key(s.i, s.j)];
+      c.classList.toggle("done", st.done.has(key(s.i, s.j)));
+      c.classList.toggle("now", !!face && face === s);
+    }
+  }
+
+  // ---------- apply state to the scene ----------
+  const accent = new THREE.Color(0x36d17f).convertSRGBToLinear();
+  function applyScene(face) {
+    tower.rotation.y = st.phi * DEG;
+    pinion.rotation.y = -st.phi * DEG * RATIO;
+    carriage.position.y = st.camZ;
+    const ang = st.camZ / PULLEY_R;
+    pulleyLow.rotation.z = ang; pulleyHigh.rotation.z = ang;
+    wheels.forEach(w => { w.rotation.x = st.camZ / 12; });
+    marksA.forEach((m, k) => { m.position.y = Z_PULLEY + mod360((st.camZ + k * MARK_GAP) * 360 / SPAN) * SPAN / 360; });
+    marksB.forEach((m, k) => { m.position.y = Z_PULLEY + mod360((-st.camZ + k * MARK_GAP) * 360 / SPAN) * SPAN / 360; });
+    stripOn.position.y = Math.min(Math.max(st.camZ, 100), COL_H - 90);
+    const shooting = st.mode === "auto" && st.phase === "shoot" && st.playing;
+    mLedRing.emissiveIntensity = 0.35 + st.flash * 2.2;
+    mPanelLed.emissiveIntensity = shooting || st.flash > 0 ? 1.4 : 0.15;
+    for (const s of pots) {
+      const on = face === s;
+      if (on) s.flangeMat.emissive.copy(accent); else s.flangeMat.emissive.setHex(0x000000);
+      s.flangeMat.emissiveIntensity = on ? 0.8 + st.flash : 0;
+    }
+    pipCam.position.copy(W(R_OUT + CAM_DIST - 2, 0, st.camZ));
+    pipCam.lookAt(W(0, 0, st.camZ));
+  }
+
+  // ---------- render ----------
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false);
+    cam.aspect = Math.max(1, r.width) / Math.max(1, r.height);
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const clock = new THREE.Clock();
+  function frame() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    step(dt);
+    const face = facing();
+    applyScene(face);
+    updateUi(face);
+    controls.update();
+
+    const r = stage.getBoundingClientRect();
+    renderer.setScissorTest(false);
+    renderer.setViewport(0, 0, r.width, r.height);
+    renderer.render(scene, cam);
+
+    const pipEl = $("pip");
+    if (!pipEl.hidden) {
+      const p = pipEl.getBoundingClientRect();
+      const x = p.left - r.left + 1, y = r.bottom - p.bottom + 1, w = p.width - 2, h = p.height - 2;
+      if (w > 4 && h > 4) {
+        const fovVis = fov.visible; fov.visible = false;
+        renderer.setScissorTest(true);
+        renderer.setViewport(x, y, w, h);
+        renderer.setScissor(x, y, w, h);
+        renderer.render(scene, pipCam);
+        renderer.setScissorTest(false);
+        fov.visible = fovVis;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

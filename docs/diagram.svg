@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1310" width="1800" height="1310">
+<defs>
+  <style>
+    text{font-family:"Segoe UI",Arial,Helvetica,sans-serif;fill:#dbe8f0;font-size:13px}
+    .h{font-size:17px;font-weight:700;fill:#ffffff;letter-spacing:.6px}
+    .t{font-size:26px;font-weight:700;fill:#ffffff;letter-spacing:1px}
+    .s{font-size:12px;fill:#9fb3c1}
+    .xs{font-size:11.5px;fill:#9fb3c1}
+    .am{fill:#fbbf24}
+    .bl{fill:#7dd3fc}
+    .mid{text-anchor:middle}
+    .end{text-anchor:end}
+    .bold{font-weight:700}
+    .pan{fill:#111920;stroke:#2b3c49;stroke-width:1.2}
+    .ln{fill:none;stroke:#d7e6ef;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .th{fill:none;stroke:#7f97a6;stroke-width:1;vector-effect:non-scaling-stroke}
+    .fm{fill:#1b262e;stroke:#d7e6ef;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .wall{fill:#2b3843;stroke:#d7e6ef;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .imp{fill:#3a2f10;stroke:#fbbf24;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .impl{fill:none;stroke:#fbbf24;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .wl{fill:none;stroke:#38bdf8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .wf{fill:#38bdf8;fill-opacity:.2}
+    .hat{fill:url(#hatch);stroke:#9fb3c1;stroke-width:1.2;vector-effect:non-scaling-stroke}
+    .mk circle{fill:#0e1318;stroke:#d7e6ef;stroke-width:1.6}
+    .mk text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#fff}
+    .mk.am circle{stroke:#fbbf24}
+    .mk.am text{fill:#fbbf24}
+    .mk.mw circle{stroke:#38bdf8}
+    .mk.mw text{fill:#7dd3fc}
+    .mk.sm text{font-size:10px}
+    .leaf{fill:#3fa34d;stroke:#2a7a37;stroke-width:1;vector-effect:non-scaling-stroke}
+    .fruit{fill:#ef4444;stroke:#991b1b;stroke-width:.8;vector-effect:non-scaling-stroke}
+    .root{fill:none;stroke:#e8dcc4;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  </style>
+
+  <linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#0c1217"/><stop offset=".3" stop-color="#23303a"/>
+    <stop offset=".6" stop-color="#1a242c"/><stop offset="1" stop-color="#0c1217"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#22c55e" stop-opacity=".55"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#7f97a6" stroke-width="1.2"/>
+  </pattern>
+  <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker>
+  <marker id="aW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d7e6ef"/></marker>
+  <marker id="aA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#fbbf24"/></marker>
+
+  <!-- net pot with seedling: origin on the wall, +x axis outwards -->
+  <g id="potS">
+    <path d="M-8,-19 H14 V-11 H-8 Z M-8,11 H14 V19 H-8 Z" class="wall"/>
+    <path d="M-24,-8 L34,-14 V14 L-24,8 Z" fill="#4a3526" stroke="#d7e6ef" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="M-16,-7 V7 M-8,-8 V8 M0,-9 V9 M8,-10 V10 M16,-11 V11 M24,-12.5 V12.5" stroke="#9c8268" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+    <path d="M34,-20 V20" stroke="#d7e6ef" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <ellipse cx="46" cy="-10" rx="15" ry="6.5" transform="rotate(-38 46 -10)" class="leaf"/>
+    <ellipse cx="47" cy="9" rx="15" ry="6.5" transform="rotate(38 47 9)" class="leaf"/>
+    <ellipse cx="58" cy="0" rx="16" ry="7" class="leaf"/>
+    <ellipse cx="42" cy="0" rx="9" ry="5" class="leaf"/>
+    <circle cx="41" cy="25" r="4.6" class="fruit"/><circle cx="52" cy="27" r="4.2" class="fruit"/>
+  </g>
+</defs>
+
+<rect width="1800" height="1310" fill="#0b1015"/>
+<!-- dotted grid -->
+<g fill="#1b2832">
+  <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1"/></pattern>
+</g>
+<rect width="1800" height="1310" fill="url(#dots)"/>
+
+<!-- ================= TITLE ================= -->
+<text class="t" x="30" y="42">VERTICAL HYDROPONIC GARDEN · REVISED TECHNICAL DIAGRAM</text>
+<text class="s" x="30" y="64" style="font-size:13.5px">Modular rotating tower · Z axis with camera · water recirculation · improved version (rev. 2026-10-02)</text>
+<g transform="translate(1240,36)">
+  <line x1="0" y1="0" x2="34" y2="0" class="ln"/><text x="42" y="4">from the spec</text>
+  <line x1="150" y1="0" x2="184" y2="0" class="impl"/><text class="am" x="192" y="4">proposed improvement</text>
+  <line x1="340" y1="0" x2="374" y2="0" class="wl"/><text class="bl" x="382" y="4">water</text>
+</g>
+
+<!-- ================================================================== -->
+<!-- PANEL A : GENERAL VIEW -->
+<!-- ================================================================== -->
+<rect class="pan" x="30" y="80" width="630" height="940" rx="10"/>
+<text class="h" x="50" y="108">A · GENERAL VIEW</text>
+<text class="s" x="50" y="128">Assumptions: 5 modules (20 plants) · tower Ø≈190 mm · indicative dimensions</text>
+
+<!-- shared base plate -->
+<rect x="120" y="975" width="520" height="9" class="imp"/>
+
+<!-- camera field of view -->
+<polygon points="500,460 346,400 346,520" fill="#38bdf8" fill-opacity=".08" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4"/>
+
+<!-- BASE -->
+<rect x="174" y="879" width="192" height="96" rx="10" fill="url(#cyl)" stroke="#d7e6ef" stroke-width="1.5"/>
+<rect x="174" y="879" width="192" height="14" fill="#26323c" stroke="#d7e6ef" stroke-width="1.2"/>
+<line x1="180" y1="886" x2="360" y2="886" stroke="#9fb3c1" stroke-width="7" stroke-dasharray="3 3"/>
+<!-- rotation motor -->
+<rect x="130" y="900" width="44" height="44" rx="3" class="fm"/>
+<circle cx="152" cy="922" r="12" class="fm"/><circle cx="152" cy="922" r="4" class="fm"/>
+
+<!-- TOWER: modules -->
+<g stroke="#d7e6ef" stroke-width="1.5" fill="url(#cyl)">
+  <rect x="194" y="759" width="152" height="120"/>
+  <rect x="194" y="639" width="152" height="120"/>
+  <rect x="194" y="519" width="152" height="120"/>
+  <rect x="194" y="399" width="152" height="120"/>
+  <rect x="194" y="279" width="152" height="120"/>
+</g>
+<g fill="#2a3640" stroke="#d7e6ef" stroke-width="1.2">
+  <rect x="190" y="756" width="160" height="6" rx="2"/><rect x="190" y="636" width="160" height="6" rx="2"/>
+  <rect x="190" y="516" width="160" height="6" rx="2"/><rect x="190" y="396" width="160" height="6" rx="2"/>
+</g>
+<!-- cap -->
+<rect x="186" y="267" width="168" height="12" rx="3" fill="#222d37" stroke="#d7e6ef" stroke-width="1.5"/>
+<rect x="258" y="254" width="24" height="13" rx="3" class="fm"/>
+
+<!-- 45° pots (right: mid-30, left: mid+30) -->
+<g>
+  <use href="#potS" transform="translate(346,789) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(346,669) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(346,549) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(346,429) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(346,309) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(194,849) scale(-1,1) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(194,729) scale(-1,1) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(194,609) scale(-1,1) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(194,489) scale(-1,1) rotate(-45) scale(.85)"/>
+  <use href="#potS" transform="translate(194,369) scale(-1,1) rotate(-45) scale(.85)"/>
+</g>
+
+<!-- foliage envelope -->
+<line x1="466" y1="285" x2="466" y2="965" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="7 5"/>
+<text class="am xs" transform="translate(459,900) rotate(-90)">foliage envelope ≈150 mm: keep clear</text>
+
+<!-- Z COLUMN -->
+<rect x="566" y="175" width="26" height="800" fill="url(#cyl)" stroke="#d7e6ef" stroke-width="1.5"/>
+<line x1="573" y1="205" x2="573" y2="960" stroke="#3a4a57" stroke-width="1"/>
+<line x1="585" y1="205" x2="585" y2="960" stroke="#3a4a57" stroke-width="1"/>
+<line x1="571" y1="200" x2="571" y2="950" stroke="#9fb3c1" stroke-width="2" stroke-dasharray="2 2"/>
+<line x1="587" y1="200" x2="587" y2="950" stroke="#9fb3c1" stroke-width="2" stroke-dasharray="2 2"/>
+<rect x="558" y="175" width="42" height="30" rx="4" class="fm"/>
+<circle cx="579" cy="190" r="9" class="fm"/>
+<circle cx="579" cy="948" r="9" class="fm"/>
+<rect x="596" y="928" width="40" height="40" rx="3" class="fm"/>
+<circle cx="616" cy="948" r="11" class="fm"/><circle cx="616" cy="948" r="3.5" class="fm"/>
+<line x1="588" y1="948" x2="605" y2="948" stroke="#d7e6ef" stroke-width="2"/>
+
+<!-- indicator LED strip -->
+<line x1="599" y1="210" x2="599" y2="915" stroke="#7a5d12" stroke-width="4" stroke-dasharray="2 6"/>
+<circle cx="599" cy="699" r="13" fill="url(#glow)"/>
+<circle cx="599" cy="699" r="4" fill="#4ade80"/>
+<text class="s" x="610" y="696" style="fill:#4ade80">plants</text><text class="s" x="610" y="709" style="fill:#4ade80">ready</text>
+
+<!-- status panel -->
+<circle cx="579" cy="154" r="48" fill="url(#glow)"/>
+<rect x="554" y="136" width="50" height="36" rx="5" fill="#0f2a18" stroke="#4ade80" stroke-width="1.6"/>
+<path d="M567,154 L575,162 L591,145" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- camera carriage -->
+<rect x="556" y="425" width="46" height="70" rx="4" fill="#1d2a33" stroke="#d7e6ef" stroke-width="1.5"/>
+<rect x="510" y="437" width="48" height="46" rx="4" class="fm"/>
+<rect x="502" y="450" width="8" height="20" rx="2" class="fm"/>
+<rect x="498" y="443" width="4" height="34" rx="2" class="imp"/>
+<circle cx="534" cy="460" r="7" class="fm"/>
+
+<!-- 200 mm dimension -->
+<line x1="346" y1="278" x2="346" y2="232" class="th" stroke-dasharray="3 3"/>
+<line x1="504" y1="448" x2="504" y2="232" class="th" stroke-dasharray="3 3"/>
+<line x1="348" y1="240" x2="502" y2="240" class="ln" marker-start="url(#aW)" marker-end="url(#aW)" style="stroke-width:1.2"/>
+<text class="mid" x="425" y="233">200 mm</text>
+
+<!-- vertical dimensions -->
+<line x1="604" y1="175" x2="650" y2="175" class="th"/><line x1="640" y1="984" x2="650" y2="984" class="th"/>
+<line x1="645" y1="177" x2="645" y2="982" class="ln" marker-start="url(#aW)" marker-end="url(#aW)" style="stroke-width:1.2"/>
+<text class="mid" transform="translate(633,580) rotate(-90)">≈ 1000 mm</text>
+<line x1="372" y1="879" x2="408" y2="879" class="th"/>
+<line x1="372" y1="975" x2="408" y2="975" class="th"/>
+<line x1="396" y1="881" x2="396" y2="973" class="ln" marker-start="url(#aW)" marker-end="url(#aW)" style="stroke-width:1.2"/>
+<text x="402" y="932">120 mm</text>
+<line x1="174" y1="990" x2="174" y2="1008" class="th"/><line x1="366" y1="990" x2="366" y2="1008" class="th"/>
+<line x1="176" y1="1003" x2="364" y2="1003" class="ln" marker-start="url(#aW)" marker-end="url(#aW)" style="stroke-width:1.2"/>
+<text class="mid" x="270" y="998">Ø 240 mm</text>
+
+<!-- numbered markers -->
+<g class="mk" transform="translate(270,232)"><circle r="10"/><text>1</text></g><line x1="270" y1="242" x2="270" y2="254" class="th"/>
+<g class="mk" transform="translate(270,340)"><circle r="10"/><text>2</text></g>
+<g class="mk am" transform="translate(270,519)"><circle r="10"/><text>3</text></g>
+<g class="mk" transform="translate(398,716)"><circle r="10"/><text>4</text></g><line x1="388" y1="712" x2="368" y2="690" class="th"/>
+<g class="mk" transform="translate(270,932)"><circle r="10"/><text>5</text></g>
+<g class="mk" transform="translate(152,880)"><circle r="10"/><text>6</text></g><line x1="152" y1="890" x2="152" y2="900" class="th"/>
+<g class="mk" transform="translate(579,760)"><circle r="10"/><text>7</text></g>
+<g class="mk" transform="translate(530,408)"><circle r="10"/><text>8</text></g><line x1="530" y1="418" x2="530" y2="437" class="th"/>
+<g class="mk am" transform="translate(622,330)"><circle r="10"/><text>9</text></g><line x1="612" y1="330" x2="601" y2="330" class="th"/>
+<g class="mk" transform="translate(630,122)"><circle r="10"/><text>10</text></g><line x1="620" y1="125" x2="606" y2="140" class="th"/>
+<g class="mk am" transform="translate(150,996)"><circle r="10"/><text>11</text></g>
+
+<!-- ================================================================== -->
+<!-- PANEL B : SECTION AND RECIRCULATION -->
+<!-- ================================================================== -->
+<rect class="pan" x="670" y="80" width="510" height="940" rx="10"/>
+<text class="h" x="690" y="108">B · SECTION AND WATER RECIRCULATION</text>
+<text class="s" x="690" y="128">Not to scale · top and bottom module, middle ones omitted</text>
+
+<!-- cap + bushings -->
+<rect x="776" y="170" width="208" height="16" class="wall"/>
+<rect x="862" y="170" width="6" height="16" class="imp"/><rect x="892" y="170" width="6" height="16" class="imp"/>
+
+<!-- walls of module n and module 1 -->
+<rect x="780" y="186" width="8" height="190" class="wall"/><rect x="972" y="186" width="8" height="190" class="wall"/>
+<rect x="780" y="416" width="8" height="190" class="wall"/><rect x="972" y="416" width="8" height="190" class="wall"/>
+<!-- break line -->
+<path d="M778,376 l5,5 l5,-5 l-5,-5 z M970,376 l5,5 l5,-5 l-5,-5 z" fill="none"/>
+<path d="M776,382 l6,-6 l6,6 l6,-6 M968,382 l6,-6 l6,6 l6,-6" class="th"/>
+<path d="M776,410 l6,6 l6,-6 l6,6 M968,410 l6,6 l6,-6 l6,6" class="th"/>
+<text class="xs" x="902" y="396">middle</text><text class="xs" x="902" y="409">modules</text>
+<!-- joints with O-ring (indicative) -->
+<rect x="778" y="180" width="12" height="6" class="imp"/><rect x="970" y="180" width="12" height="6" class="imp"/>
+
+<!-- fixed center tube -->
+<rect x="870" y="178" width="20" height="602" fill="#38bdf8" fill-opacity=".22" stroke="#d7e6ef" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+<path d="M880,740 V700 M880,640 V600 M880,560 V520 M880,470 V430 M880,380 V340 M880,300 V250" class="wl" marker-end="url(#aB)" style="stroke-dasharray:none"/>
+<!-- radial holes of the sprinkler head and jets -->
+<rect x="868" y="199" width="4" height="8" fill="#111920"/><rect x="888" y="199" width="4" height="8" fill="#111920"/>
+<path d="M868,203 Q835,200 800,238" class="wl" marker-end="url(#aB)"/>
+<path d="M892,203 Q925,200 960,238" class="wl" marker-end="url(#aB)"/>
+
+<!-- ===== MODULE n ===== -->
+<!-- water film + drip tabs -->
+<path d="M792,238 V292 L808,302" class="wl" marker-end="url(#aB)"/>
+<path d="M968,238 V240 L954,246" class="wl" marker-end="url(#aB)"/>
+<path d="M792,300 V372" class="wl" style="stroke-dasharray:3 5;opacity:.7"/>
+<path d="M968,248 V372" class="wl" style="stroke-dasharray:3 5;opacity:.7"/>
+<polygon points="972,238 952,248 952,252 972,243" class="imp"/>
+<polygon points="788,296 808,306 808,310 788,301" class="imp"/>
+<!-- drops -->
+<path d="M953,256 V268" class="wl" marker-end="url(#aB)"/>
+<path d="M808,314 V327" class="wl" marker-end="url(#aB)"/>
+<!-- pots + roots -->
+<use href="#potS" transform="translate(976,262) rotate(-45)"/>
+<use href="#potS" transform="translate(784,322) scale(-1,1) rotate(-45)"/>
+<path d="M957,286 q-5,12 1,22 t-2,22 M963,288 q5,10 -1,20 t3,20 M951,282 q-8,12 -2,26 t-1,20" class="root"/>
+<path d="M799,345 q-5,12 1,22 t-2,22 M805,343 q5,10 -1,20 t3,20 M793,340 q-8,12 -2,26 t-1,20" class="root"/>
+
+<!-- ===== MODULE 1 ===== -->
+<path d="M792,416 V468 M968,416 V468" class="wl" style="stroke-dasharray:3 5;opacity:.7"/>
+<path d="M792,468 V522 L808,532" class="wl" marker-end="url(#aB)"/>
+<path d="M968,468 V470 L954,476" class="wl" marker-end="url(#aB)"/>
+<path d="M792,530 V600" class="wl" style="stroke-dasharray:3 5;opacity:.7"/>
+<path d="M968,478 V600" class="wl" style="stroke-dasharray:3 5;opacity:.7"/>
+<polygon points="972,468 952,478 952,482 972,473" class="imp"/>
+<polygon points="788,526 808,536 808,540 788,531" class="imp"/>
+<path d="M953,486 V498" class="wl" marker-end="url(#aB)"/>
+<path d="M808,544 V557" class="wl" marker-end="url(#aB)"/>
+<use href="#potS" transform="translate(976,492) rotate(-45)"/>
+<use href="#potS" transform="translate(784,552) scale(-1,1) rotate(-45)"/>
+<path d="M957,516 q-5,12 1,22 t-2,22 M963,518 q5,10 -1,20 t3,20 M951,512 q-8,12 -2,26 t-1,20" class="root"/>
+<path d="M799,575 q-5,12 1,22 t-2,22 M805,573 q5,10 -1,20 t3,20 M793,570 q-8,12 -2,26 t-1,20" class="root"/>
+
+<!-- water falling onto the filter -->
+<path d="M800,610 V646 M826,570 V646 M934,570 V646 M960,610 V646" class="wl" marker-end="url(#aB)"/>
+
+<!-- rotating slewing ring + ring gear + motor -->
+<rect x="760" y="606" width="240" height="14" class="wall"/>
+<line x1="757" y1="608" x2="757" y2="618" stroke="#9fb3c1" stroke-width="5" stroke-dasharray="2 2"/>
+<line x1="1003" y1="608" x2="1003" y2="618" stroke="#9fb3c1" stroke-width="5" stroke-dasharray="2 2"/>
+<circle cx="775" cy="630" r="9" class="fm"/><circle cx="985" cy="630" r="9" class="fm"/>
+<rect x="990" y="566" width="44" height="38" rx="3" class="fm"/>
+<line x1="1012" y1="604" x2="1012" y2="610" stroke="#d7e6ef" stroke-width="2"/>
+<circle cx="1012" cy="614" r="7" class="hat"/>
+<text class="xs" x="990" y="560">NEMA17</text>
+
+<!-- fixed tank lid + tank -->
+<rect x="740" y="640" width="48" height="12" class="wall"/><rect x="972" y="640" width="48" height="12" class="wall"/>
+<rect x="740" y="652" width="8" height="182" class="wall"/><rect x="1012" y="652" width="8" height="182" class="wall"/>
+<rect x="740" y="826" width="280" height="8" class="wall"/>
+<rect x="748" y="705" width="264" height="121" class="wf"/>
+<line x1="748" y1="705" x2="1012" y2="705" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<!-- filter -->
+<polygon points="790,652 970,652 954,696 806,696" class="hat"/>
+<!-- tube again above the filter -->
+<rect x="870" y="640" width="20" height="150" fill="#38bdf8" fill-opacity=".22" stroke="#d7e6ef" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+<!-- pump -->
+<rect x="855" y="780" width="50" height="38" rx="4" class="fm"/>
+<path d="M862,818 v-6 M872,818 v-6 M882,818 v-6 M892,818 v-6 M900,818 v-6" class="th"/>
+<text class="xs mid" x="880" y="803">12 V</text>
+<!-- level probe -->
+<rect x="788" y="700" width="4" height="122" class="imp"/><rect x="784" y="694" width="12" height="7" class="imp"/>
+<text class="am xs" x="752" y="852">level probe</text><text class="am xs" x="752" y="866">+ T (+ EC/pH)</text>
+<line x1="790" y1="822" x2="790" y2="842" stroke="#fbbf24" stroke-width="1"/>
+<!-- float valve and jerrycan -->
+<rect x="1000" y="706" width="12" height="12" class="imp"/>
+<line x1="1000" y1="714" x2="986" y2="726" class="impl"/><circle cx="982" cy="730" r="9" class="imp"/>
+<path d="M1127,650 V712 H1014" class="wl" marker-end="url(#aB)" style="stroke-width:3"/>
+<rect x="1087" y="560" width="82" height="90" rx="5" class="imp"/>
+<rect x="1089" y="592" width="78" height="56" fill="#38bdf8" fill-opacity=".22"/>
+<text class="am xs mid" x="1128" y="544">top-up jerrycan</text>
+<text class="am xs mid" x="1128" y="557">10–20 L</text>
+<text class="am xs" x="1022" y="748">float</text><text class="am xs" x="1022" y="761">valve</text>
+
+<!-- water markers A-H -->
+<g class="mk mw" transform="translate(930,790)"><circle r="10"/><text>A</text></g>
+<g class="mk mw" transform="translate(830,800)"><circle r="10"/><text>B</text></g>
+<g class="mk mw" transform="translate(880,480)"><circle r="10"/><text>C</text></g>
+<g class="mk mw" transform="translate(918,196)"><circle r="10"/><text>D</text></g>
+<g class="mk mw" transform="translate(826,262)"><circle r="10"/><text>E</text></g>
+<g class="mk mw" transform="translate(936,330)"><circle r="10"/><text>F</text></g>
+<g class="mk mw" transform="translate(846,636)"><circle r="10"/><text>G</text></g>
+<g class="mk mw" transform="translate(845,676)"><circle r="10"/><text>H</text></g>
+
+<!-- hydraulic parameters -->
+<text class="am bold" x="690" y="898" style="font-size:14px;letter-spacing:.5px">RECOMMENDED HYDRAULIC PARAMETERS</text>
+<g style="font-size:12.5px">
+<text x="690" y="922">· Static head ≈1.1–1.2 m → P ≈ 11–12 kPa: flow rate matters, not Hmax</text>
+<text x="690" y="942">· Check the Q–H curve: ≥ 2 L/min at 1.2 m (pump with Hmax ≥ 2 m)</text>
+<text x="690" y="962">· Pulsed irrigation (e.g. 5′ ON / 25′ OFF), PWM/MOSFET control</text>
+<text x="690" y="982">· Usable tank ≥ 15 L: top-up jerrycan + float valve</text>
+<text x="690" y="1002">· Wet parts dark/opaque (PETG/ASA): no algae; bearings kept dry</text>
+</g>
+
+<!-- ================================================================== -->
+<!-- PANEL C : DETAILS -->
+<!-- ================================================================== -->
+<!-- C1 -->
+<rect class="pan" x="1200" y="80" width="580" height="315" rx="10"/>
+<text class="h" x="1220" y="106">C1 · 45° POT WITH DRIP TAB</text>
+<text class="s" x="1220" y="126">Detail, not to scale</text>
+<rect x="1360" y="140" width="24" height="245" class="wall"/>
+<use href="#potS" transform="translate(1372,270) rotate(-45) scale(2)"/>
+<polygon points="1360,200 1326,216 1326,222 1360,208" class="imp"/>
+<polygon points="1360,328 1346,338 1346,344 1360,344" class="imp"/>
+<path d="M1355,150 V198 L1328,213" class="wl" marker-end="url(#aB)"/>
+<path d="M1326,228 V288" class="wl" marker-end="url(#aB)"/>
+<path d="M1331,314 q-6,18 2,34 t-3,34 M1340,317 q6,16 -1,30 t4,30 M1324,308 q-10,14 -3,28 t-2,26" class="root"/>
+<text class="bl end" x="1347" y="164">water film</text>
+<text class="am end" x="1316" y="208">drip</text><text class="am end" x="1316" y="222">tab</text>
+<text class="bl end" x="1316" y="262">drops onto the pot</text>
+<text class="end" x="1300" y="352">roots</text>
+<line x1="1497" y1="246" x2="1420" y2="246" class="th"/><text x="1503" y="250">2″ net pot Ø50, tilted 45°</text>
+<line x1="1497" y1="290" x2="1394" y2="296" class="th"/><text x="1503" y="294">Printed sleeve (flange seat)</text>
+<line x1="1497" y1="330" x2="1385" y2="338" class="th"/><text x="1503" y="334">Wall 2–2.4 mm (5–6 perimeters)</text>
+<line x1="1497" y1="366" x2="1362" y2="342" class="th"/><text class="am" x="1503" y="370">Lower anti-creep step</text>
+
+<!-- C2 -->
+<rect class="pan" x="1200" y="405" width="580" height="300" rx="10"/>
+<text class="h" x="1220" y="431">C2 · JOINT BETWEEN MODULES</text>
+<text class="s" x="1220" y="449">Detail, not to scale</text>
+<rect x="1330" y="468" width="30" height="38" class="wall"/>
+<rect x="1346" y="506" width="14" height="60" class="wall"/>
+<rect x="1330" y="566" width="30" height="124" class="wall"/>
+<rect x="1330" y="509" width="13" height="57" class="wall"/>
+<circle cx="1344.5" cy="540" r="4.6" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+<rect x="1349" y="560" width="8" height="12" class="imp"/>
+<path d="M1324,478 V690" class="wl" marker-end="url(#aB)"/>
+<text class="bl end" x="1316" y="498">inner face flush:</text>
+<text class="bl end" x="1316" y="512">no gap</text>
+<line x1="1376" y1="496" x2="1345" y2="513" class="th"/><text x="1382" y="500">Clearance 0.2–0.3 mm · male end facing up</text>
+<line x1="1376" y1="538" x2="1351" y2="540" class="th"/><text class="am" x="1382" y="542">Ø2 O-ring or TPU gasket</text>
+<line x1="1376" y1="582" x2="1358" y2="570" class="th"/><text class="am" x="1382" y="586">Anti-rotation key / bayonet</text>
+<text class="xs" x="1382" y="640">Section through the joint:</text>
+<text class="xs" x="1382" y="654">the water film runs down the inner face</text>
+<text class="xs" x="1382" y="668">unbroken; the gap stays on the outer side.</text>
+<!-- top view -->
+<circle cx="1680" cy="508" r="46" class="wall"/><circle cx="1680" cy="508" r="38" fill="#111920" stroke="#d7e6ef" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<g class="imp"><rect x="1677" y="458" width="6" height="12"/><rect x="1677" y="546" width="6" height="12"/><rect x="1630" y="505" width="12" height="6"/><rect x="1718" y="505" width="12" height="6"/></g>
+<text class="xs mid" x="1680" y="578">top view:</text>
+<text class="xs mid" x="1680" y="591">indexing every 90°</text>
+
+<!-- C3 -->
+<rect class="pan" x="1200" y="715" width="580" height="305" rx="10"/>
+<text class="h" x="1220" y="741">C3 · BASE: ROTATION AND TANK</text>
+<text class="s" x="1220" y="759">Half section, not to scale</text>
+<line x1="1230" y1="772" x2="1230" y2="994" stroke="#7f97a6" stroke-width="1" stroke-dasharray="10 4 2 4"/>
+<rect x="1224" y="780" width="12" height="182" fill="#38bdf8" fill-opacity=".22" stroke="#d7e6ef" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+<rect x="1300" y="780" width="22" height="40" class="wall"/>
+<rect x="1300" y="820" width="220" height="16" class="wall"/>
+<rect x="1520" y="816" width="14" height="24" class="hat"/>
+<rect x="1536" y="818" width="18" height="20" class="hat"/>
+<rect x="1543" y="802" width="4" height="16" fill="#9fb3c1"/>
+<rect x="1530" y="758" width="60" height="44" rx="3" class="fm"/>
+<rect x="1590" y="758" width="8" height="234" class="wall"/>
+<rect x="1290" y="850" width="300" height="12" class="wall"/>
+<circle cx="1420" cy="843" r="7" class="fm"/><circle cx="1470" cy="843" r="7" class="fm"/>
+<rect x="1340" y="836" width="6" height="22" class="imp"/>
+<path d="M1334,850 V858 H1352 V850" class="impl"/>
+<rect x="1384" y="836" width="8" height="5" fill="#ef4444"/><rect x="1384" y="845" width="8" height="5" class="imp"/>
+<rect x="1224" y="984" width="374" height="8" class="wall"/>
+<rect x="1224" y="914" width="366" height="70" class="wf"/>
+<line x1="1224" y1="914" x2="1590" y2="914" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="bl xs" x="1500" y="908">minimum level</text>
+<polygon points="1238,862 1290,862 1282,902 1246,902" class="hat"/>
+<rect x="1236" y="954" width="10" height="8" fill="#38bdf8" fill-opacity=".3" stroke="#d7e6ef" stroke-width="1"/>
+<rect x="1246" y="942" width="58" height="38" rx="4" class="fm"/>
+<rect x="1334" y="880" width="4" height="98" class="imp"/><rect x="1330" y="873" width="12" height="7" class="imp"/>
+<path d="M1296,788 V816" class="wl" marker-end="url(#aB)"/>
+<path d="M1262,790 V856 M1280,790 V856" class="wl" marker-end="url(#aB)"/>
+<!-- small markers -->
+<g class="mk sm" transform="translate(1527,806)"><circle r="7"/><text>a</text></g>
+<g class="mk sm" transform="translate(1565,830)"><circle r="7"/><text>b</text></g>
+<g class="mk sm" transform="translate(1420,880)"><circle r="7"/><text>c</text></g><line x1="1420" y1="873" x2="1420" y2="851" class="th"/>
+<g class="mk sm am" transform="translate(1343,880)"><circle r="7"/><text>d</text></g><line x1="1343" y1="873" x2="1343" y2="859" class="th"/>
+<g class="mk sm am" transform="translate(1388,880)"><circle r="7"/><text>e</text></g><line x1="1388" y1="873" x2="1388" y2="851" class="th"/>
+<g class="mk sm am" transform="translate(1264,882)"><circle r="7"/><text>f</text></g>
+<g class="mk sm" transform="translate(1275,961)"><circle r="7"/><text>g</text></g>
+<g class="mk sm am" transform="translate(1356,930)"><circle r="7"/><text>h</text></g><line x1="1349" y1="930" x2="1339" y2="930" class="th"/>
+<!-- C3 legend -->
+<g style="font-size:12px">
+<text x="1612" y="790"><tspan class="bold">a</tspan> Ring gear Ø≈200, m2</text>
+<text x="1612" y="810"><tspan class="bold">b</tspan> Pinion, 20 teeth (1:5)</text>
+<text x="1612" y="830"><tspan class="bold">c</tspan> Stainless 608 rollers, dry</text>
+<text x="1612" y="850" class="am"><tspan class="bold">d</tspan> Drip labyrinth</text>
+<text x="1612" y="870" class="am"><tspan class="bold">e</tspan> Hall + magnet (0° home)</text>
+<text x="1612" y="890" class="am"><tspan class="bold">f</tspan> Root/leaf filter</text>
+<text x="1612" y="910"><tspan class="bold">g</tspan> 12 V pump (PWM)</text>
+<text x="1612" y="930" class="am"><tspan class="bold">h</tspan> Level + temperature probe</text>
+</g>
+
+<!-- ================================================================== -->
+<!-- BOTTOM STRIP : BLOCK DIAGRAM + LEGEND -->
+<!-- ================================================================== -->
+<rect class="pan" x="30" y="1040" width="1150" height="250" rx="10"/>
+<text class="h" x="50" y="1068">WATER CIRCUIT · BLOCK DIAGRAM</text>
+<g id="blocks">
+  <g transform="translate(50,1090)"><rect width="120" height="60" rx="6" class="fm"/><text class="mid bold" x="60" y="27">Tank</text><text class="mid xs" x="60" y="45">≥15 L, opaque</text></g>
+  <g transform="translate(190,1090)"><rect width="120" height="60" rx="6" class="fm"/><text class="mid bold" x="60" y="27">12 V pump</text><text class="mid xs" x="60" y="45">PWM, pulsed</text></g>
+  <g transform="translate(330,1090)"><rect width="120" height="60" rx="6" class="fm"/><text class="mid bold" x="60" y="27">Center tube</text><text class="mid xs" x="60" y="45">fixed, Ø8–10 mm</text></g>
+  <g transform="translate(470,1090)"><rect width="120" height="60" rx="6" class="fm"/><text class="mid bold" x="60" y="27">Sprinkler head</text><text class="mid xs" x="60" y="45">radial holes</text></g>
+  <g transform="translate(610,1090)"><rect width="120" height="60" rx="6" class="fm"/><text class="mid bold" x="60" y="27">Water film</text><text class="mid xs" x="60" y="45">on the inner wall</text></g>
+  <g transform="translate(750,1090)"><rect width="120" height="60" rx="6" class="imp"/><text class="mid bold" x="60" y="27">Drip tab + roots</text><text class="mid xs" x="60" y="45">drops onto the pot</text></g>
+  <g transform="translate(890,1090)"><rect width="120" height="60" rx="6" class="fm"/><text class="mid bold" x="60" y="27">Drainage</text><text class="mid xs" x="60" y="45">open at the bottom</text></g>
+  <g transform="translate(1030,1090)"><rect width="120" height="60" rx="6" class="imp"/><text class="mid bold" x="60" y="27">Filter</text><text class="mid xs" x="60" y="45">roots and leaves</text></g>
+</g>
+<g class="mk mw"><g transform="translate(62,1090)"><circle r="10"/><text>A</text></g><g transform="translate(202,1090)"><circle r="10"/><text>B</text></g><g transform="translate(342,1090)"><circle r="10"/><text>C</text></g><g transform="translate(482,1090)"><circle r="10"/><text>D</text></g><g transform="translate(622,1090)"><circle r="10"/><text>E</text></g><g transform="translate(762,1090)"><circle r="10"/><text>F</text></g><g transform="translate(902,1090)"><circle r="10"/><text>G</text></g><g transform="translate(1042,1090)"><circle r="10"/><text>H</text></g></g>
+<g class="wl" style="stroke-width:2.4">
+  <path d="M171,1120 H189" marker-end="url(#aB)"/><path d="M311,1120 H329" marker-end="url(#aB)"/><path d="M451,1120 H469" marker-end="url(#aB)"/>
+  <path d="M591,1120 H609" marker-end="url(#aB)"/><path d="M731,1120 H749" marker-end="url(#aB)"/><path d="M871,1120 H889" marker-end="url(#aB)"/><path d="M1011,1120 H1029" marker-end="url(#aB)"/>
+  <path d="M1090,1151 V1180 H110 V1152" marker-end="url(#aB)"/>
+</g>
+<text class="bl xs mid" x="600" y="1173">gravity return to the tank</text>
+<line x1="430" y1="1204" x2="430" y2="1183" class="impl" marker-end="url(#aA)"/>
+<g transform="translate(270,1204)"><rect width="320" height="50" rx="6" class="imp"/><text class="am bold mid" x="160" y="22">Top-up jerrycan 10–20 L</text><text class="mid xs" x="160" y="39">float: makes up for evaporation and transpiration</text></g>
+<g transform="translate(600,1204)"><rect width="330" height="50" rx="6" class="imp"/><text class="am bold mid" x="165" y="22">Sensors: level · temperature · EC/pH</text><text class="mid xs" x="165" y="39">Control ESP32: low-level alarm, logging</text></g>
+<text class="xs" x="50" y="1274">The LED panel on top of the column gives the general alert; the strip (9) shows the height of the ready plant.</text>
+
+<!-- legend -->
+<rect class="pan" x="1200" y="1040" width="580" height="250" rx="10"/>
+<text class="h" x="1220" y="1068">COMPONENT LEGEND</text>
+<g style="font-size:12.5px">
+<g class="mk" transform="translate(1230,1100)"><circle r="9"/><text>1</text></g><text x="1248" y="1104">Cap + sprinkler head</text>
+<g class="mk" transform="translate(1230,1126)"><circle r="9"/><text>2</text></g><text x="1248" y="1130">Module H150, 4 pots in a spiral</text>
+<g class="mk am" transform="translate(1230,1152)"><circle r="9"/><text>3</text></g><text class="am" x="1248" y="1156">Joint: 90° key + O-ring</text>
+<g class="mk" transform="translate(1230,1178)"><circle r="9"/><text>4</text></g><text x="1248" y="1182">2″ net pot Ø50 at 45°</text>
+<g class="mk" transform="translate(1230,1204)"><circle r="9"/><text>5</text></g><text x="1248" y="1208">Base/tank Ø240 × 120</text>
+<g class="mk" transform="translate(1230,1230)"><circle r="9"/><text>6</text></g><text x="1248" y="1234">NEMA17 + pinion + ring gear</text>
+<g class="mk" transform="translate(1500,1100)"><circle r="9"/><text>7</text></g><text x="1518" y="1104">Z column, 6 mm GT2 belt</text>
+<g class="mk" transform="translate(1500,1126)"><circle r="9"/><text>8</text></g><text x="1518" y="1130">Carriage: camera + LED ring</text>
+<g class="mk am" transform="translate(1500,1152)"><circle r="9"/><text>9</text></g><text class="am" x="1518" y="1156">LED strip showing the height</text>
+<g class="mk" transform="translate(1500,1178)"><circle r="9"/><text>10</text></g><text x="1518" y="1182">Status panel (READY)</text>
+<g class="mk am" transform="translate(1500,1204)"><circle r="9"/><text>11</text></g><text class="am" x="1518" y="1208">Shared base plate</text>
+</g>
+<text class="xs" x="1220" y="1262">Working assumptions: 5 modules, tower Ø ≈190 mm, Z ≈1000 mm.</text>
+<text class="xs" x="1220" y="1278">Camera distance 200 mm from the spec: consider 250–300 mm with full-grown foliage.</text>
+</svg>

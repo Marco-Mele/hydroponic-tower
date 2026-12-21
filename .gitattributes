@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.iam binary
+*.ipt binary
+*.f3d binary
+*.stl binary
